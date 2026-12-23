@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>College Management System</title>
+  <meta name="description" content="SQL Mini Project: College Management System on PostgreSQL" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7 5 12.5 16 18l11-5.5L16 7Zm-7 8.2V20c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5v-4.8L16 19l-7-3.8Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script>
+    try { const t = localStorage.getItem('cms-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" data-icon="cap"></div>
+        <div>
+          <div class="brand-name">College Manager</div>
+          <div class="brand-sub">SQL Mini Project</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <div class="nav-label">Overview</div>
+        <a href="#/dashboard" data-view="dashboard"><span data-icon="grid"></span>Dashboard</a>
+        <a href="#/tasks" data-view="tasks"><span data-icon="list"></span>Project Tasks<span class="count" id="navTaskCount"></span></a>
+        <div class="nav-label">Database</div>
+        <a href="#/explorer" data-view="explorer"><span data-icon="table"></span>Data Explorer</a>
+        <a href="#/schema" data-view="schema"><span data-icon="share"></span>ER Diagram</a>
+        <a href="#/playground" data-view="playground"><span data-icon="terminal"></span>SQL Playground</a>
+        <div class="nav-label">Admin</div>
+        <a href="#/setup" data-view="setup"><span data-icon="settings"></span>Setup &amp; Files</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="conn glass" id="connBox">
+          <div class="row"><span class="dot" id="connDot"></span><strong id="connText">Connecting…</strong></div>
+          <div class="db" id="connDb">PostgreSQL</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="btn icon menu-btn" id="menuBtn" aria-label="Open menu" data-icon="menu"></button>
+        <div>
+          <div class="crumb" id="crumb">College Management System</div>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn icon" id="themeBtn" aria-label="Toggle theme" title="Toggle light / dark"></button>
+      </header>
+
+      <section class="view" id="view-dashboard"></section>
+      <section class="view" id="view-tasks"></section>
+      <section class="view" id="view-explorer"></section>
+      <section class="view" id="view-schema"></section>
+      <section class="view" id="view-playground"></section>
+      <section class="view" id="view-setup"></section>
+    </main>
+  </div>
+
+  <div class="modal-back" id="modalBack"><div class="modal glass" id="modal" role="dialog" aria-modal="true"></div></div>
+  <div class="toasts" id="toasts"></div>
+  <div class="tooltip" id="tooltip"></div>
+  <div class="item-peek glass" id="peek"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
